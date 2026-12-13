@@ -1,0 +1,45 @@
+import random
+
+hero = {
+    "name": "Рыцарь",
+    "hp": 100,
+    "potions": 2
+}
+boss = {
+    "name": "Монстр",
+    "hp": 120
+}
+
+while hero["hp"] > 0 and boss["hp"] > 0:
+    print(f"\nТвоё HP: {hero['hp']} | Зелья: {hero['potions']} | HP Босса: {boss['hp']}")
+    vibor = input("Что выберете (атаковать / выпить зелье)?: ").lower()
+
+    if vibor == "атаковать":
+        dmg = random.randint(15, 30)
+        boss["hp"] -= dmg
+        print(f"Ты ударил босса на {dmg} урона!")
+
+    elif vibor == "выпить зелье":
+        if hero["potions"] <= 0:
+            print("Зелья закончились!")
+        elif hero["hp"] >= 100:
+            print("Выпить зелье нельзя, здоровье полное!")
+        else:
+            hero["hp"] = 100
+            hero["potions"] -= 1
+            print("Ты выпил зелье и полностью восстановил HP!")
+
+    else:
+        print("Такого действия нету")
+        continue  # Пропускаем удар босса, если игрок опечатался
+
+    # Ответный удар босса, если он ещё жив
+    if boss["hp"] > 0:
+        boss_dmg = random.randint(10, 25)
+        hero["hp"] -= boss_dmg
+        print(f"Босс ударил тебя в ответ на {boss_dmg} урона!")
+
+if hero["hp"] > 0:
+    print("\nПобеда! Босс повержен!")
+else:
+    print("\nТы проиграл...")
